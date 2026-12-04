@@ -55,7 +55,7 @@ body { display: -webkit-flex; display: flex; -webkit-flex-direction: column; fle
 .pad.flash { background: var(--c); box-shadow: 0 0 22px var(--c); transition: none; }
 .pad.flash .big, .pad.flash .small { color: #141414; }
 
-.c-organ { --c: #f5a524; } .c-run { --c: #f97316; } .c-swell { --c: #facc15; } .c-off { --c: #9ca3af; }
+.c-organ { --c: #f5a524; } .c-run { --c: #f97316; } .c-swell { --c: #facc15; } .c-leslie { --c: #38bdf8; }
 .c-drum { --c: #ef4444; } .c-cym { --c: #22d3ee; } .c-tom { --c: #a78bfa; } .c-fx { --c: #4ade80; }
 
 /* Bottom bar */

@@ -11,7 +11,7 @@
   var ORGAN = [
     ['1', '1', 0, '', 'organ'], ['4', '4', 5, '', 'organ'], ['5', '5', 7, '', 'organ'], ['6m', '6m', 9, 'm', 'organ'],
     ['2m', '2m', 2, 'm', 'organ'], ['3m', '3m', 4, 'm', 'organ'], ['1-7', '1<sup>7</sup>', 0, '7', 'organ'], ['4m', '4m', 5, 'm', 'organ'],
-    ['runup', 'Run ↑', null, 'run', 'run'], ['rundown', 'Run ↓', null, 'run', 'run'], ['swell', 'Swell', 0, '', 'swell'], ['off', 'Off', null, '', 'off']
+    ['runup', 'Run ↑', null, 'run', 'run'], ['rundown', 'Run ↓', null, 'run', 'run'], ['swell', 'Swell', 0, '', 'swell'], ['leslie', 'Leslie', null, '', 'leslie']
   ];
   var DRUMS = [
     ['kick', 'Kick', 'drum'], ['snare', 'Snare', 'drum'], ['clap', 'Clap', 'drum'], ['tamb', 'Tamb', 'cym'],
@@ -19,16 +19,36 @@
     ['tomhi', 'Tom 1', 'tom'], ['tommid', 'Tom 2', 'tom'], ['tomlow', 'Tom 3', 'tom'], ['floor', 'Floor', 'tom'],
     ['splash', 'Splash', 'cym'], ['china', 'China', 'cym'], ['swell', 'Swell', 'fx'], ['hit', 'Big hit', 'fx']
   ];
+  // Grooves, written like a drummer's chart: one string per drum, one character per
+  // step. X = accent, x = normal, o = soft, g = ghost note, . = rest.
+  // Each groove has a main bar (A), a variation (B) and a fill (F); bars run
+  // A A A B A A A F, and the bar after a fill opens with a crash.
   var GROOVES = {
-    // steps per beat, 4 beats a bar; each list = steps that hit.
-    shout: { spb: 4, bpm: 140, kick: [0, 3, 8, 11], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], tamb: [2, 6, 10, 14] },
-    praise: { spb: 4, bpm: 96, kick: [0, 7, 10], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12], openhat: [14], tamb: [4, 12] },
-    six8: { spb: 3, bpm: 58, kick: [0, 7], snare: [6], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ride: [] }
+    shout: { name: 'Shout', spb: 4, bpm: 140, swing: 0.56, feel: 1, A: {
+        kick:  'X.....x.X.....x.', snare: '..g.X..g..g.X.gg', hat: 'XoxoXoxoXoxoXoxo', tamb: '..x...x...x...x.' },
+      B: { kick:  'X..x..x.X.x...x.', snare: '..g.X..g.g..X.g.', hat: 'XoxoXoxoXoxoXo..', openhat: '..............x.', tamb: '..x...x...x...x.' },
+      F: { kick:  'X.....x.......xX', snare: '..g.X..g........', hat: 'XoxoXoxo........', tomhi: '........XxXx....', tommid: '............Xx..', floor: '..............XX' } },
+    praise: { name: 'Praise', spb: 4, bpm: 96, swing: 0.53, feel: 0.8, A: {
+        kick:  'X......x.xX.....', snare: '....X.......X...', hat: 'x.o.x.o.x.o.x.o.', tamb: '....x.......x...' },
+      B: { kick:  'X.....x.X.x..x..', snare: '....X.......X.g.', hat: 'x.o.x.o.x.o.x...', openhat: '..............x.', tamb: '....x.......x...' },
+      F: { kick:  'X......x........', snare: '....X...XgXgx...', hat: 'x.o.x.o.........', tomhi: '............Xx..', tommid: '..............Xx', floor: '...............X' } },
+    six8: { name: '6/8', spb: 3, bpm: 58, swing: 0.5, feel: 0.9, A: {
+        kick:  'X.....x.....', rim: '......X.....', hat: 'XooxooXooxoo' },
+      B: { kick:  'X....xx.....', rim: '......X....g', hat: 'XooxooXooxoo' },
+      F: { kick:  'X...........', snare: '......XxxXxx', hat: 'Xooxoo......', tommid: '.........Xx.', floor: '...........X' } },
+    brk: { name: 'Break', spb: 4, bpm: 168, swing: 0.5, feel: 1.1, A: {
+        kick:  'X.x...x.X.x...x.', snare: '....X..g....X..g', hat: 'X.x.X.x.X.x.X.x.', tamb: 'xoxoxoxoxoxoxoxo' },
+      B: { kick:  'X.x...x.X.x.x.x.', snare: '..g.X..g..g.X.gg', hat: 'X.x.X.x.X.x.X...', openhat: '..............x.', tamb: 'xoxoxoxoxoxoxoxo' },
+      F: { kick:  'X.x...x.X.x.x.xX', snare: 'XgXgXgXgXXXXXXXX', tamb: 'xoxoxoxo........' } }
   };
+  var LEVEL = { X: 1, x: 0.78, o: 0.55, g: 0.3 };
+  // How each drum sits against the beat (seconds): kick a hair ahead, snare laid back.
+  var POCKET = { kick: -0.003, snare: 0.007, rim: 0.006, hat: 0, openhat: 0, tamb: 0.004, ride: 0, crash: 0 };
+  var BARS = ['A', 'A', 'A', 'B', 'A', 'A', 'A', 'F'];
 
   var ctx = null, master, organBus, drumBus, roomSend, room;
   var index = null, drumBufs = {}, keyBufs = {}, keyOrder = [];
-  var key = +(store('sp-key') || 0), mode = store('sp-mode') || 'hold';
+  var key = +(store('sp-key') || 0), mode = store('sp-mode') || 'hold', leslie = store('sp-leslie') || 'slow';
   var voice = null;           // the organ chord that is sounding: {src, gain, pad}
   var openHats = [];          // open hi-hats, so a closed hat can choke them
 
@@ -135,10 +155,14 @@
   }
 
   function loadDrums(done) {
-    var ids = Object.keys(index.drums), left = ids.length;
-    ids.forEach(function (id) {
-      load('sounds/drum-' + id + '.mp3', function (buf) {
-        if (buf) drumBufs[id] = buf;
+    var files = Object.keys(index.drums).map(function (id) { return [id, 'sounds/drum-' + id + '.mp3']; });
+    Object.keys(index.layers || {}).forEach(function (id) {
+      for (var i = 0; i < index.layers[id]; i++) files.push([id + '-' + i, 'sounds/drum-' + id + '-' + i + '.mp3']);
+    });
+    var left = files.length;
+    files.forEach(function (f) {
+      load(f[1], function (buf) {
+        if (buf) drumBufs[f[0]] = buf;
         if (--left === 0) done();
       });
     });
@@ -150,44 +174,81 @@
     if (!voice) return;
     var v = voice, t = ctx.currentTime;
     voice = null;
-    v.gain.gain.cancelScheduledValues(t);
-    v.gain.gain.setValueAtTime(v.gain.gain.value, t);
-    v.gain.gain.setTargetAtTime(0, t, fast ? 0.025 : 0.09);
-    try { v.src.stop(t + (fast ? 0.2 : 0.7)); } catch (e) { /* already stopped */ }
+    Object.keys(v.parts).forEach(function (k) {
+      var g = v.parts[k].gain.gain;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(g.value, t);
+      g.setTargetAtTime(0, t, fast ? 0.025 : 0.09);
+      try { v.parts[k].src.stop(t + (fast ? 0.2 : 0.7)); } catch (e) { /* already stopped */ }
+    });
     if (v.pad) v.pad.classList.remove('lit');
   }
 
+  // A held chord plays the Leslie-slow and Leslie-fast recordings together, in sync,
+  // and the Leslie pad crossfades between them, like the rotors speeding up.
   function playOrgan(id, pad) {
     var set = keyBufs[FLATS[key]];
-    if (!set || !set[id]) return;
-    var s = set[id], t = ctx.currentTime;
-    var src = ctx.createBufferSource(), g = ctx.createGain();
-    src.buffer = s.buf;
-    src.connect(g); g.connect(organBus);
-    if (s.loop) {
-      stopVoice(true); // one chord at a time, like moving your hands
-      src.loop = true;
-      src.loopStart = s.loop[0];
-      src.loopEnd = s.loop[1];
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(1, t + 0.012);
-      src.start(t, s.start);
-      voice = { src: src, gain: g, pad: pad };
-      pad.classList.add('lit');
-    } else {
-      src.start(t); // runs play over the chord
+    if (!set || !set[id + '-slow']) return;
+    var t = ctx.currentTime;
+    if (!set[id + '-slow'].loop) { // runs play over the chord
+      var r = set[id + '-' + leslie], src0 = ctx.createBufferSource();
+      src0.buffer = r.buf; src0.connect(organBus); src0.start(t);
       flash(pad);
+      return;
     }
+    stopVoice(true); // one chord at a time, like moving your hands
+    var v = { pad: pad, parts: {} };
+    ['slow', 'fast'].forEach(function (sp) {
+      var s = set[id + '-' + sp], src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = s.buf; src.loop = true; src.loopStart = s.loop[0]; src.loopEnd = s.loop[1];
+      src.connect(g); g.connect(organBus);
+      var on = sp === leslie ? 1 : 0;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(on, t + 0.012);
+      src.start(t, s.start);
+      v.parts[sp] = { src: src, gain: g };
+    });
+    voice = v;
+    pad.classList.add('lit');
+  }
+
+  function setLeslie(sp) {
+    leslie = sp;
+    store('sp-leslie', sp);
+    markLeslie();
+    if (!voice) return;
+    var t = ctx.currentTime, secs = sp === 'fast' ? 1.1 : 2.5; // a Leslie slows down more lazily than it speeds up
+    ['slow', 'fast'].forEach(function (k) {
+      var g = voice.parts[k].gain.gain;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(g.value, t);
+      g.linearRampToValueAtTime(k === sp ? 1 : 0, t + secs);
+    });
+  }
+
+  function markLeslie() {
+    var pads = $('organ').children, p = pads[pads.length - 1];
+    if (!p) return;
+    p.classList.toggle('lit', leslie === 'fast');
+    p.querySelector('.small').textContent = leslie === 'fast' ? 'FAST' : 'slow';
   }
 
   // ---- drums ------------------------------------------------------------------------
 
-  function playDrum(id, when, vel) {
-    var buf = drumBufs[id];
+  // level 0..1 picks a velocity layer (a soft hit sounds different, not just quieter);
+  // rate nudges the pitch a touch so repeated hits don't sound like a copy machine.
+  function playDrum(id, when, vel, level, rate) {
+    var buf = drumBufs[id], n = index && index.layers ? index.layers[id] : 0;
+    if (level !== undefined && n) {
+      var layer = Math.min(n - 1, Math.floor(level * n * 0.999));
+      buf = drumBufs[id + '-' + layer] || buf;
+    }
     if (!buf) return;
     when = when || ctx.currentTime;
+    if (window.__hits) window.__hits.push([id, when, vel, buf === drumBufs[id] ? 'pad' : layer]);
     var src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = buf; g.gain.value = vel || 1;
+    if (rate) src.playbackRate.value = rate;
     src.connect(g); g.connect(drumBus);
     if (id === 'hat' || id === 'openhat') { // a closed or new hat chokes ringing open hats
       openHats.forEach(function (h) {
@@ -202,14 +263,21 @@
 
   // ---- grooves ----------------------------------------------------------------------
 
-  var groove = null, bpm = 140, nextTime = 0, step = 0, timer = null;
+  var groove = null, bpm = 140, nextTime = 0, step = 0, bar = 0, timer = null, crashNext = false;
 
   function startGroove(name) {
+    var was = groove;
     groove = name;
     bpm = +(store('sp-bpm-' + name) || GROOVES[name].bpm);
     $('bpm').textContent = bpm;
-    step = 0;
-    nextTime = ctx.currentTime + 0.06;
+    if (!was) { // starting from silence: count in on the downbeat with a crash
+      step = 0; bar = 0; crashNext = true;
+      nextTime = ctx.currentTime + 0.06;
+    } else { // switching grooves: carry on from the next bar line
+      var steps = GROOVES[was].spb * 4;
+      if (step % steps) { nextTime += (steps - step % steps) * 60 / bpm / GROOVES[name].spb; }
+      step = 0; bar = 0; crashNext = true;
+    }
     if (!timer) timer = setInterval(schedule, 25);
     markGroove();
   }
@@ -221,17 +289,28 @@
     markGroove();
   }
 
+  function jitter(ms) { return (Math.random() + Math.random() - 1) * ms / 1000; }
+
   function schedule() {
     if (!groove) return;
     var g = GROOVES[groove], steps = g.spb * 4, dur = 60 / bpm / g.spb;
     while (nextTime < ctx.currentTime + 0.12) {
       var s = step % steps;
-      ['kick', 'snare', 'hat', 'openhat', 'tamb', 'ride'].forEach(function (d) {
-        if (g[d] && g[d].indexOf(s) >= 0) {
-          var vel = d === 'hat' ? (s % g.spb === 0 ? 0.8 : 0.55) : (d === 'tamb' ? 0.7 : 1);
-          playDrum(d, nextTime, vel);
-        }
-      });
+      if (s === 0 && step > 0) bar++;
+      var part = g[BARS[bar % BARS.length]];
+      // Swing: every other subdivision lands late.
+      var swing = (s % 2 === 1) ? (g.swing - 0.5) * 2 * dur : 0;
+      if (s === 0 && crashNext) { playDrum('crash', nextTime, 0.9, 1, 1 + jitter(4)); crashNext = false; }
+      for (var d in part) {
+        var c = part[d].charAt(s);
+        if (!LEVEL[c]) continue;
+        // A drummer never hits two notes exactly alike: vary loudness and timing a little.
+        var lvl = Math.max(0.12, Math.min(1, LEVEL[c] * g.feel * (1 + jitter(70))));
+        var t = nextTime + swing + (POCKET[d] || 0) + jitter(d === 'hat' || d === 'tamb' ? 5 : 3);
+        var gain = d === 'tamb' ? 0.75 : d.indexOf('tom') === 0 || d === 'floor' ? 0.9 : 1;
+        playDrum(d, Math.max(t, ctx.currentTime), gain * (0.55 + 0.45 * lvl), lvl, 1 + jitter(6)); // jitter(6) is about ±0.6% here
+      }
+      if (BARS[bar % BARS.length] === 'F' && s === steps - 1) crashNext = true;
       nextTime += dur;
       step++;
     }
@@ -297,7 +376,7 @@
       el.setAttribute('data-semi', p[2] === null ? '' : p[2]);
       el.setAttribute('data-suffix', p[3]);
       touchy(el, function () {
-        if (p[0] === 'off') { stopVoice(false); flash(el); return; }
+        if (p[0] === 'leslie') { setLeslie(leslie === 'fast' ? 'slow' : 'fast'); return; }
         if (mode === 'latch' && voice && voice.pad === el) { stopVoice(false); return; }
         playOrgan(p[0], el);
       }, function () {
@@ -312,8 +391,10 @@
     var pads = $('organ').children;
     for (var i = 0; i < pads.length; i++) {
       var p = ORGAN[i];
-      pads[i].querySelector('.small').textContent = p[0] === 'off' ? 'release' : p[0] === 'swell' ? chordName(0, '') + ' rising' : chordName(p[2], p[3]);
+      if (p[0] === 'leslie') continue;
+      pads[i].querySelector('.small').textContent = p[0] === 'swell' ? chordName(0, '') + ' rising' : chordName(p[2], p[3]);
     }
+    markLeslie();
     $('now').textContent = 'Key of ' + show(FLATS[key]);
   }
 
@@ -383,6 +464,7 @@
 
   // ---- start ------------------------------------------------------------------------
 
+  if (/debug/.test(location.hash)) window.__hits = []; // test hook
   var started = false;
   function start() {
     if (started) return;
