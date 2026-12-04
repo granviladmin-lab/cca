@@ -1,5 +1,5 @@
 /* Caches the app and all its sounds so Shout Pads works with no internet. */
-var CACHE = 'shout-pads-v4';
+var CACHE = 'shout-pads-v5';
 var SHELL = ['./', 'index.html', 'app.js', 'app.css', 'icon.png', 'sounds/index.json'];
 
 self.addEventListener('install', function (e) {
