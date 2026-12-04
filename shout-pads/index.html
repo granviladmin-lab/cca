@@ -28,16 +28,22 @@
     <div class="pads" id="organ"></div>
   </section>
   <section class="panel drums">
-    <div class="panel-head"><span>DRUMS</span><span class="now" id="loadmsg"></span></div>
-    <div class="pads" id="drums"></div>
+    <div class="panel-head"><span>BAND</span><div class="seg mini" id="rtabs"><div data-t="band" class="sel">1 – 18</div><div data-t="kit">Kit</div></div></div>
+    <div class="band" id="band">
+      <div class="bank"><span>HITS</span><span>organ + drums, right on your tap</span></div>
+      <div class="pads trig" id="hits"></div>
+      <div class="bank"><span>BAND</span><span>organ + drums together, on the beat</span></div>
+      <div class="pads trig" id="patterns"></div>
+    </div>
+    <div class="pads hidden" id="drums"></div>
   </section>
 </main>
 
 <footer class="bottom">
   <div class="groove">
-    <span class="lbl">GROOVE</span>
-    <div class="seg" id="grooves"><div data-g="shout">Shout</div><div data-g="praise">Praise</div><div data-g="six8">6/8</div><div data-g="brk">Break</div></div>
+    <span class="lbl">TEMPO</span>
     <div class="tempo"><div class="btn sm" id="slower">&minus;</div><div class="bpm"><b id="bpm">140</b><span>BPM</span></div><div class="btn sm" id="faster">+</div><div class="btn sm" id="tap">Tap</div></div>
+    <span class="playing" id="playing"></span>
   </div>
   <div class="mix">
     <label>Organ<input type="range" id="vOrgan" min="0" max="100" value="80"></label>

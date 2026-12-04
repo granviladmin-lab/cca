@@ -46,6 +46,28 @@
   var POCKET = { kick: -0.003, snare: 0.007, rim: 0.006, hat: 0, openhat: 0, tamb: 0.004, ride: 0, crash: 0 };
   var BARS = ['A', 'A', 'A', 'B', 'A', 'A', 'A', 'F'];
 
+  // Right side, pads 1-9: band hits. Organ stab and drums struck together on your tap.
+  // [id, semitones above the key, chord suffix]
+  var HITS = [['1', 0, ''], ['2m', 2, 'm'], ['3m', 4, 'm'], ['4', 5, ''], ['5', 7, ''], ['6m', 9, 'm'],
+    ['b7', 10, ''], ['1-7', 0, '7'], ['5-7', 7, '7']];
+  // Pads 10-18: the band. A drum groove plus the organ comping a chord progression
+  // (one chord per bar). Organ chart: L = long stab, s = short chop, H = hold the chord.
+  var COMP = {
+    shout: 'L..s..s.L..s..s.', praise: 'H...............', six8: 'H...........', brk: '..s...s...s.s.s.'
+  };
+  var PATTERNS = [
+    { name: 'Shout', groove: 'shout', prog: ['1'] },
+    { name: 'Shout', groove: 'shout', prog: ['1', '4'] },
+    { name: 'Shout', groove: 'shout', prog: ['1', '6m', '2m', '5'] },
+    { name: 'Praise', groove: 'praise', prog: ['1', '4'] },
+    { name: 'Praise', groove: 'praise', prog: ['1', '3m', '4', '5'] },
+    { name: '6/8', groove: 'six8', prog: ['1', '4'] },
+    { name: 'Break', groove: 'brk', prog: ['1'] },
+    { name: 'Break', groove: 'brk', prog: ['1', '4', '5', '4'] },
+    { name: 'Ending', ending: true }
+  ];
+  var CHORD_SEMI = { '1': [0, ''], '2m': [2, 'm'], '3m': [4, 'm'], '4': [5, ''], '5': [7, ''], '6m': [9, 'm'], '1-7': [0, '7'] };
+
   var ctx = null, master, organBus, drumBus, roomSend, room;
   var index = null, drumBufs = {}, keyBufs = {}, keyOrder = [];
   var key = +(store('sp-key') || 0), mode = store('sp-mode') || 'hold', leslie = store('sp-leslie') || 'slow';
@@ -264,6 +286,7 @@
   // ---- grooves ----------------------------------------------------------------------
 
   var groove = null, bpm = 140, nextTime = 0, step = 0, bar = 0, timer = null, crashNext = false;
+  var pattern = null, ending = 0, compVoice = null;
 
   function startGroove(name) {
     var was = groove;
@@ -282,11 +305,62 @@
     markGroove();
   }
 
-  function stopGroove() {
-    groove = null;
+  function stopGroove(at) {
+    groove = null; pattern = null; ending = 0;
     if (timer) clearInterval(timer);
     timer = null;
+    stopComp(at || ctx.currentTime);
     markGroove();
+  }
+
+  function swing0(g, s, dur) { return (s % 2 === 1) ? (g.swing - 0.5) * 2 * dur : 0; }
+
+  // The organ part of a band pattern, read from the COMP chart one step at a time.
+  function comp(g, s, when) {
+    var c = COMP[groove].charAt(s), chord = pattern.prog[bar % pattern.prog.length];
+    var set = keyBufs[FLATS[key]];
+    if (!set || c === '.' || !c) return;
+    when = Math.max(when + jitter(4), ctx.currentTime);
+    if (c === 'H') {
+      if (compVoice && compVoice.chord === chord) return; // same chord: keep holding
+      stopComp(when);
+      var b = set[chord + '-' + leslie];
+      if (!b) return;
+      var src = ctx.createBufferSource(), gn = ctx.createGain();
+      src.buffer = b.buf; src.loop = true; src.loopStart = b.loop[0]; src.loopEnd = b.loop[1];
+      src.connect(gn); gn.connect(organBus);
+      gn.gain.setValueAtTime(0, when); gn.gain.linearRampToValueAtTime(0.85, when + 0.012);
+      src.start(when, b.start);
+      compVoice = { src: src, gain: gn, chord: chord };
+    } else {
+      stopComp(when);
+      stab(chord, c === 'L' ? 'l' : 's', when, c === 'L' ? 0.9 : 0.75);
+    }
+  }
+
+  function stopComp(when) {
+    if (!compVoice) return;
+    var v = compVoice;
+    compVoice = null;
+    v.gain.gain.setTargetAtTime(0, when, 0.03);
+    try { v.src.stop(when + 0.3); } catch (e) { /* done */ }
+  }
+
+  function stab(chord, len, when, vel) {
+    var set = keyBufs[FLATS[key]], b = set && set['hit-' + chord + '-' + leslie + '-' + len];
+    if (!b) return;
+    var src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = b.buf; g.gain.value = vel;
+    src.connect(g); g.connect(organBus);
+    src.start(when);
+  }
+
+  // The last hit of an ending: everybody on the 1, then let it ring.
+  function finale(when) {
+    playDrum('crash', when, 1, 1); playDrum('kick', when, 1, 1); playDrum('china', when, 0.5);
+    stab('1', 'l', when, 1);
+    stopGroove(when);
+    flashPlaying('Amen');
   }
 
   function jitter(ms) { return (Math.random() + Math.random() - 1) * ms / 1000; }
@@ -297,7 +371,10 @@
     while (nextTime < ctx.currentTime + 0.12) {
       var s = step % steps;
       if (s === 0 && step > 0) bar++;
-      var part = g[BARS[bar % BARS.length]];
+      if (s === 0 && step > 0 && ending === 2) { finale(nextTime); return; }
+      if (s === 0 && step > 0 && ending === 1) ending = 2; // this bar is the fill, then the last hit
+      var part = g[ending === 2 ? 'F' : BARS[bar % BARS.length]];
+      if (pattern && pattern.prog) comp(g, s, nextTime + swing0(g, s, dur));
       // Swing: every other subdivision lands late.
       var swing = (s % 2 === 1) ? (g.swing - 0.5) * 2 * dur : 0;
       if (s === 0 && crashNext) { playDrum('crash', nextTime, 0.9, 1, 1 + jitter(4)); crashNext = false; }
@@ -334,8 +411,73 @@
   }
 
   function markGroove() {
-    var segs = $('grooves').children;
-    for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('sel', segs[i].getAttribute('data-g') === groove);
+    var pads = $('patterns').children;
+    for (var i = 0; i < pads.length; i++) {
+      pads[i].classList.toggle('lit', PATTERNS[i] === pattern);
+      pads[i].classList.toggle('armed', !!PATTERNS[i].ending && ending > 0);
+    }
+    $('playing').textContent = pattern ? '▶ ' + (pattern.num + ' ' + pattern.name) + (ending ? ' · ending' : '') : '';
+  }
+
+  function flashPlaying(text) {
+    $('playing').textContent = text;
+    setTimeout(function () { if (!pattern) $('playing').textContent = ''; }, 1500);
+  }
+
+  // ---- band (right side) ------------------------------------------------------------
+
+  var lastHit = 0;
+  function playHit(h, pad) {
+    var now = ctx.currentTime, quick = now - lastHit < 0.35; // rapid taps become short chops
+    lastHit = now;
+    stab(h[0], quick ? 's' : 'l', now, 1);
+    playDrum('kick', now, 1, 1, 1 + jitter(4));
+    if (quick) playDrum('snare', now, 0.9, 0.9, 1 + jitter(4));
+    else playDrum('crash', now, 0.85, 1, 1 + jitter(4));
+    flash(pad);
+  }
+
+  function playPattern(p) {
+    if (p.ending) {
+      if (!pattern) { finale(ctx.currentTime); return; }
+      ending = ending ? 0 : 1; // tap again to cancel
+      markGroove();
+      return;
+    }
+    if (pattern === p) { stopGroove(); return; }
+    var same = pattern && pattern.groove === p.groove;
+    pattern = p; ending = 0;
+    if (!same) { stopComp(ctx.currentTime); startGroove(p.groove); }
+    else { stopComp(nextTime); markGroove(); } // same groove: new chords from the next step
+  }
+
+  function buildBand() {
+    var hb = $('hits'), pb = $('patterns');
+    HITS.forEach(function (h, i) {
+      var el = document.createElement('div');
+      el.className = 'pad c-hit';
+      el.innerHTML = '<div class="row"><span class="num">' + (i + 1) + '</span><span class="name"></span></div>';
+      touchy(el, function () { playHit(h, el); });
+      hb.appendChild(el);
+    });
+    PATTERNS.forEach(function (p, i) {
+      p.num = i + 10;
+      var el = document.createElement('div');
+      el.className = 'pad ' + (p.ending ? 'c-move' : 'c-band');
+      el.innerHTML = '<div class="row"><span class="num">' + p.num + '</span><span class="name">' + p.name + '</span></div><div class="small"></div>';
+      touchy(el, function () { playPattern(p); });
+      pb.appendChild(el);
+    });
+  }
+
+  function labelBand() {
+    var hp = $('hits').children, pp = $('patterns').children;
+    for (var i = 0; i < hp.length; i++) hp[i].querySelector('.name').textContent = chordName(HITS[i][1], HITS[i][2]);
+    for (var j = 0; j < pp.length; j++) {
+      var p = PATTERNS[j];
+      pp[j].querySelector('.small').textContent = p.ending ? 'fill + last hit' :
+        p.prog.map(function (c) { return chordName(CHORD_SEMI[c][0], CHORD_SEMI[c][1]); }).join(' – ');
+    }
   }
 
   // ---- UI ---------------------------------------------------------------------------
@@ -395,6 +537,7 @@
       pads[i].querySelector('.small').textContent = p[0] === 'swell' ? chordName(0, '') + ' rising' : chordName(p[2], p[3]);
     }
     markLeslie();
+    labelBand();
     $('now').textContent = 'Key of ' + show(FLATS[key]);
   }
 
@@ -443,8 +586,13 @@
     for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('sel', segs[i].getAttribute('data-m') === m);
     if (m === 'hold') stopVoice(false);
   });
-  segments('grooves', 'data-g', function (g) { if (groove === g) stopGroove(); else startGroove(g); });
-  touchy($('stopall'), function () { stopVoice(false); stopGroove(); });
+  segments('rtabs', 'data-t', function (t) {
+    var segs = $('rtabs').children;
+    for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('sel', segs[i].getAttribute('data-t') === t);
+    $('band').classList.toggle('hidden', t !== 'band');
+    $('drums').classList.toggle('hidden', t !== 'kit');
+  });
+  touchy($('stopall'), function () { stopVoice(false); if (ctx) stopGroove(); });
   touchy($('slower'), function () { setBpm(bpm - 2); });
   touchy($('faster'), function () { setBpm(bpm + 2); });
   touchy($('tap'), tap);
@@ -461,6 +609,7 @@
   buildKeys();
   buildOrgan();
   buildDrums();
+  buildBand();
 
   // ---- start ------------------------------------------------------------------------
 
