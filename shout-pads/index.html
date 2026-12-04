@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shout Pads">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+<title>Shout Pads</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand">SHOUT<b>PADS</b></div>
+  <div class="keys" id="keys"></div>
+  <div class="top-right">
+    <div class="seg" id="mode"><div data-m="hold" class="sel">Hold</div><div data-m="latch">Latch</div></div>
+    <div class="btn stop" id="stopall">Stop</div>
+  </div>
+</header>
+
+<main class="deck">
+  <section class="panel organ">
+    <div class="panel-head"><span>ORGAN</span><span class="now" id="now">Key of C</span></div>
+    <div class="pads" id="organ"></div>
+  </section>
+  <section class="panel drums">
+    <div class="panel-head"><span>DRUMS</span><span class="now" id="loadmsg"></span></div>
+    <div class="pads" id="drums"></div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="groove">
+    <span class="lbl">GROOVE</span>
+    <div class="seg" id="grooves"><div data-g="shout">Shout</div><div data-g="praise">Praise</div><div data-g="six8">6/8</div></div>
+    <div class="tempo"><div class="btn sm" id="slower">&minus;</div><div class="bpm"><b id="bpm">140</b><span>BPM</span></div><div class="btn sm" id="faster">+</div><div class="btn sm" id="tap">Tap</div></div>
+  </div>
+  <div class="mix">
+    <label>Organ<input type="range" id="vOrgan" min="0" max="100" value="80"></label>
+    <label>Drums<input type="range" id="vDrums" min="0" max="100" value="80"></label>
+    <label>Room<input type="range" id="vRoom" min="0" max="100" value="35"></label>
+  </div>
+</footer>
+
+<div class="start" id="start">
+  <div class="start-box">
+    <div class="brand big">SHOUT<b>PADS</b></div>
+    <p>Organ and drum pads for backing up the preacher.</p>
+    <div class="btn go" id="go">Tap to start</div>
+    <p class="hint" id="hint">No sound? Flip the side switch off silent and turn the volume up.</p>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

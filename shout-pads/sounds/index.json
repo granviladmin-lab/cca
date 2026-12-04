@@ -1,0 +1,448 @@
+{
+ "loop": [
+  2.5,
+  6.5
+ ],
+ "keys": [
+  "C",
+  "Db",
+  "D",
+  "Eb",
+  "E",
+  "F",
+  "Gb",
+  "G",
+  "Ab",
+  "A",
+  "Bb",
+  "B"
+ ],
+ "chords": [
+  "1",
+  "2m",
+  "3m",
+  "4",
+  "5",
+  "6m",
+  "1-7",
+  "4m"
+ ],
+ "organ": {
+  "C-1": {
+   "loops": true
+  },
+  "C-2m": {
+   "loops": true
+  },
+  "C-3m": {
+   "loops": true
+  },
+  "C-4": {
+   "loops": true
+  },
+  "C-5": {
+   "loops": true
+  },
+  "C-6m": {
+   "loops": true
+  },
+  "C-1-7": {
+   "loops": true
+  },
+  "C-4m": {
+   "loops": true
+  },
+  "C-swell": {
+   "loops": true
+  },
+  "C-runup": {
+   "loops": false
+  },
+  "C-rundown": {
+   "loops": false
+  },
+  "Db-1": {
+   "loops": true
+  },
+  "Db-2m": {
+   "loops": true
+  },
+  "Db-3m": {
+   "loops": true
+  },
+  "Db-4": {
+   "loops": true
+  },
+  "Db-5": {
+   "loops": true
+  },
+  "Db-6m": {
+   "loops": true
+  },
+  "Db-1-7": {
+   "loops": true
+  },
+  "Db-4m": {
+   "loops": true
+  },
+  "Db-swell": {
+   "loops": true
+  },
+  "Db-runup": {
+   "loops": false
+  },
+  "Db-rundown": {
+   "loops": false
+  },
+  "D-1": {
+   "loops": true
+  },
+  "D-2m": {
+   "loops": true
+  },
+  "D-3m": {
+   "loops": true
+  },
+  "D-4": {
+   "loops": true
+  },
+  "D-5": {
+   "loops": true
+  },
+  "D-6m": {
+   "loops": true
+  },
+  "D-1-7": {
+   "loops": true
+  },
+  "D-4m": {
+   "loops": true
+  },
+  "D-swell": {
+   "loops": true
+  },
+  "D-runup": {
+   "loops": false
+  },
+  "D-rundown": {
+   "loops": false
+  },
+  "Eb-1": {
+   "loops": true
+  },
+  "Eb-2m": {
+   "loops": true
+  },
+  "Eb-3m": {
+   "loops": true
+  },
+  "Eb-4": {
+   "loops": true
+  },
+  "Eb-5": {
+   "loops": true
+  },
+  "Eb-6m": {
+   "loops": true
+  },
+  "Eb-1-7": {
+   "loops": true
+  },
+  "Eb-4m": {
+   "loops": true
+  },
+  "Eb-swell": {
+   "loops": true
+  },
+  "Eb-runup": {
+   "loops": false
+  },
+  "Eb-rundown": {
+   "loops": false
+  },
+  "E-1": {
+   "loops": true
+  },
+  "E-2m": {
+   "loops": true
+  },
+  "E-3m": {
+   "loops": true
+  },
+  "E-4": {
+   "loops": true
+  },
+  "E-5": {
+   "loops": true
+  },
+  "E-6m": {
+   "loops": true
+  },
+  "E-1-7": {
+   "loops": true
+  },
+  "E-4m": {
+   "loops": true
+  },
+  "E-swell": {
+   "loops": true
+  },
+  "E-runup": {
+   "loops": false
+  },
+  "E-rundown": {
+   "loops": false
+  },
+  "F-1": {
+   "loops": true
+  },
+  "F-2m": {
+   "loops": true
+  },
+  "F-3m": {
+   "loops": true
+  },
+  "F-4": {
+   "loops": true
+  },
+  "F-5": {
+   "loops": true
+  },
+  "F-6m": {
+   "loops": true
+  },
+  "F-1-7": {
+   "loops": true
+  },
+  "F-4m": {
+   "loops": true
+  },
+  "F-swell": {
+   "loops": true
+  },
+  "F-runup": {
+   "loops": false
+  },
+  "F-rundown": {
+   "loops": false
+  },
+  "Gb-1": {
+   "loops": true
+  },
+  "Gb-2m": {
+   "loops": true
+  },
+  "Gb-3m": {
+   "loops": true
+  },
+  "Gb-4": {
+   "loops": true
+  },
+  "Gb-5": {
+   "loops": true
+  },
+  "Gb-6m": {
+   "loops": true
+  },
+  "Gb-1-7": {
+   "loops": true
+  },
+  "Gb-4m": {
+   "loops": true
+  },
+  "Gb-swell": {
+   "loops": true
+  },
+  "Gb-runup": {
+   "loops": false
+  },
+  "Gb-rundown": {
+   "loops": false
+  },
+  "G-1": {
+   "loops": true
+  },
+  "G-2m": {
+   "loops": true
+  },
+  "G-3m": {
+   "loops": true
+  },
+  "G-4": {
+   "loops": true
+  },
+  "G-5": {
+   "loops": true
+  },
+  "G-6m": {
+   "loops": true
+  },
+  "G-1-7": {
+   "loops": true
+  },
+  "G-4m": {
+   "loops": true
+  },
+  "G-swell": {
+   "loops": true
+  },
+  "G-runup": {
+   "loops": false
+  },
+  "G-rundown": {
+   "loops": false
+  },
+  "Ab-1": {
+   "loops": true
+  },
+  "Ab-2m": {
+   "loops": true
+  },
+  "Ab-3m": {
+   "loops": true
+  },
+  "Ab-4": {
+   "loops": true
+  },
+  "Ab-5": {
+   "loops": true
+  },
+  "Ab-6m": {
+   "loops": true
+  },
+  "Ab-1-7": {
+   "loops": true
+  },
+  "Ab-4m": {
+   "loops": true
+  },
+  "Ab-swell": {
+   "loops": true
+  },
+  "Ab-runup": {
+   "loops": false
+  },
+  "Ab-rundown": {
+   "loops": false
+  },
+  "A-1": {
+   "loops": true
+  },
+  "A-2m": {
+   "loops": true
+  },
+  "A-3m": {
+   "loops": true
+  },
+  "A-4": {
+   "loops": true
+  },
+  "A-5": {
+   "loops": true
+  },
+  "A-6m": {
+   "loops": true
+  },
+  "A-1-7": {
+   "loops": true
+  },
+  "A-4m": {
+   "loops": true
+  },
+  "A-swell": {
+   "loops": true
+  },
+  "A-runup": {
+   "loops": false
+  },
+  "A-rundown": {
+   "loops": false
+  },
+  "Bb-1": {
+   "loops": true
+  },
+  "Bb-2m": {
+   "loops": true
+  },
+  "Bb-3m": {
+   "loops": true
+  },
+  "Bb-4": {
+   "loops": true
+  },
+  "Bb-5": {
+   "loops": true
+  },
+  "Bb-6m": {
+   "loops": true
+  },
+  "Bb-1-7": {
+   "loops": true
+  },
+  "Bb-4m": {
+   "loops": true
+  },
+  "Bb-swell": {
+   "loops": true
+  },
+  "Bb-runup": {
+   "loops": false
+  },
+  "Bb-rundown": {
+   "loops": false
+  },
+  "B-1": {
+   "loops": true
+  },
+  "B-2m": {
+   "loops": true
+  },
+  "B-3m": {
+   "loops": true
+  },
+  "B-4": {
+   "loops": true
+  },
+  "B-5": {
+   "loops": true
+  },
+  "B-6m": {
+   "loops": true
+  },
+  "B-1-7": {
+   "loops": true
+  },
+  "B-4m": {
+   "loops": true
+  },
+  "B-swell": {
+   "loops": true
+  },
+  "B-runup": {
+   "loops": false
+  },
+  "B-rundown": {
+   "loops": false
+  }
+ },
+ "drums": {
+  "kick": true,
+  "snare": true,
+  "clap": true,
+  "tamb": true,
+  "hat": true,
+  "openhat": true,
+  "ride": true,
+  "crash": true,
+  "tomhi": true,
+  "tommid": true,
+  "tomlow": true,
+  "floor": true,
+  "splash": true,
+  "china": true,
+  "swell": true,
+  "hit": true
+ },
+ "lead": 4410,
+ "mark": 441
+}
