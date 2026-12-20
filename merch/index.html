@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tech merch from CCA Consulting: Pracker and Linux tees and sweatshirts.">
+<title>Tech Merch | CCA Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+html{color-scheme:light}
+body{margin:0;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --surface-2:#E8ECF1; --ink:#0E1822; --ink-2:#4A5866; --line:#D5DCE3;
+  --accent:#2750E8; --accent-ink:#FFFFFF; --accent-soft:#DDE5FF; --amber:#D98A12; --ok:#16935B; --crit:#C9392F;
+  --grid:rgba(14,24,34,.06);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0B1118; --surface:#121B25; --surface-2:#18232F; --ink:#E8EEF4; --ink-2:#98A7B6; --line:#243241;
+    --accent:#6F8CFF; --accent-ink:#0B1118; --accent-soft:#1B2650; --amber:#F2B03E; --ok:#3CC98A; --crit:#FF6B5E;
+    --grid:rgba(232,238,244,.05);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B1118; --surface:#121B25; --surface-2:#18232F; --ink:#E8EEF4; --ink-2:#98A7B6; --line:#243241;
+  --accent:#6F8CFF; --accent-ink:#0B1118; --accent-soft:#1B2650; --amber:#F2B03E; --ok:#3CC98A; --crit:#FF6B5E;
+  --grid:rgba(232,238,244,.05);
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;padding-inline:16px}
+.wrap{max-width:1160px;margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--accent)}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:58ch}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* Header */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-inline:-16px;padding-inline:16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.brand .mark{flex:none;display:grid;place-items:center;height:30px;padding:0 7px;border-radius:7px;background:var(--accent);color:var(--accent-ink);font-size:.78rem;letter-spacing:.04em}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{text-decoration:none;color:var(--ink-2);font-weight:500;padding:8px 12px;border-radius:8px;font-size:.95rem}
+nav.main a:hover{color:var(--ink);background:var(--surface-2)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--surface-2)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--body);padding:12px 18px;border-radius:8px;border:1px solid transparent;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn.ghost:hover{background:var(--surface-2)}
+
+main{padding-block:48px 72px}
+.intro{display:flex;flex-direction:column;gap:16px;margin-bottom:40px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.items{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.items{grid-template-columns:1fr}}
+.item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.item img{display:block;width:100%;height:auto;aspect-ratio:1;background:#fff}
+.info{display:flex;flex-direction:column;gap:12px;padding:22px 24px 24px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.top h2{font-size:1.3rem}
+.price{font-family:var(--display);font-weight:800;font-size:1.3rem}
+.info p{color:var(--ink-2)}
+.info .sizes{font-size:.9rem;margin-top:auto}
+.brand,header .btn{white-space:nowrap}
+.info .btn{justify-content:center}
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--ink-2);font-size:.9rem;margin-inline:-16px;padding-inline:16px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../#home"><span class="mark" aria-hidden="true">CCA</span> CCA Consulting</a>
+    <a class="btn ghost" href="../#services">Services</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Tech merch</h1>
+    <p class="lede">Shirts and sweatshirts for people who live in a terminal. Pick your size and pay on Square. Flat $5 shipping in the US.</p>
+  </div>
+  <div class="items">
+    <article class="item">
+      <img src="img/pracker-long-sleeve-black.webp" alt="Pracker Long Sleeve Tee" width="1000" height="1000">
+      <div class="info">
+        <div class="top"><h2>Pracker Long Sleeve Tee</h2><span class="price">$20</span></div>
+        <p>Black crewneck with the Pracker terminal logo across the chest.</p>
+        <p class="sizes">Sizes S, M, L, XL, 2XL</p>
+        <a class="btn primary" data-item="pracker-long-sleeve-black" href="https://square.link/u/tAG1RAwz" aria-label="Buy Pracker Long Sleeve Tee on Square">Buy on Square</a>
+      </div>
+    </article>
+    <article class="item">
+      <img src="img/linux-short-sleeve-navy.webp" alt="⌘/Linux Tee" width="1000" height="1000">
+      <div class="info">
+        <div class="top"><h2>⌘/Linux Tee</h2><span class="price">$15</span></div>
+        <p>Navy cotton tee with a terminal window that knows where $HOME is.</p>
+        <p class="sizes">Sizes S, M, L, XL, 2XL, 3XL</p>
+        <a class="btn primary" data-item="linux-short-sleeve-navy" href="https://square.link/u/P5dxqTpq" aria-label="Buy ⌘/Linux Tee on Square">Buy on Square</a>
+      </div>
+    </article>
+    <article class="item">
+      <img src="img/pracker-quarter-zip-black.webp" alt="Pracker Quarter-Zip Sweatshirt" width="1000" height="1000">
+      <div class="info">
+        <div class="top"><h2>Pracker Quarter-Zip Sweatshirt</h2><span class="price">$30</span></div>
+        <p>Black drop-shoulder quarter-zip with the Pracker mark on the chest and left sleeve.</p>
+        <p class="sizes">Sizes S, M, L, XL, 2XL, 3XL</p>
+        <a class="btn primary" data-item="pracker-quarter-zip-black" href="https://square.link/u/yBIPIPCJ" aria-label="Buy Pracker Quarter-Zip Sweatshirt on Square">Buy on Square</a>
+      </div>
+    </article>
+  </div>
+</main>
+<footer><div class="wrap">Questions about an order? Email <a href="mailto:info@cca1.net">info@cca1.net</a>.</div></footer>
+</body>
+</html>
