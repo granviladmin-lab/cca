@@ -294,13 +294,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <li><span class="mk ok">done</span><span><b>5 GHz Wi-Fi:</b> enabled with model-specific Broadcom calibration data</span></li>
       <li><span class="mk ok">done</span><span><b>FaceTime HD camera:</b> bridged to a standard 720p webcam for call apps</span></li>
       <li><span class="mk ok">done</span><span><b>TV casting:</b> Chromecast and Roku over the home network (fix shared upstream)</span></li>
-      <li><span class="mk ok">done</span><span><b>New battery</b> plus a low-power &ldquo;deep idle&rdquo; mode when the lid is closed</span></li>
-      <li><span class="mk wip">partial</span><span><b>Sleep:</b> suspend works, but the Touch Bar stays dark until a reboot</span></li>
-      <li><span class="mk wip">partial</span><span><b>Battery life:</b> the discrete AMD GPU drives the display, so power draw stays high</span></li>
-      <li><span class="mk no">blocked</span><span><b>Hibernate:</b> the AMD GPU fails to come back from hibernation</span></li>
+      <li><span class="mk ok">done</span><span><b>New battery</b> plus a low-power &ldquo;deep idle&rdquo; mode when the lid is closed, with a clean shutdown after 15 minutes closed on battery</span></li>
+      <li><span class="mk ok">done</span><span><b>Battery life:</b> now boots on the Intel graphics and switches the AMD GPU off, cutting the biggest power draw</span></li>
+      <li><span class="mk ok">done</span><span><b>Display:</b> screen-line glitches fixed by lowering the panel link&rsquo;s color depth</span></li>
+      <li><span class="mk ok">done</span><span><b>Touchpad:</b> palm rejection while typing</span></li>
+      <li><span class="mk ok">done</span><span><b>USB-C drives:</b> detected reliably when plugged in</span></li>
+      <li><span class="mk wip">partial</span><span><b>Hibernate:</b> works on Intel graphics, but resets the Touch Bar; parked for now</span></li>
+      <li><span class="mk no">blocked</span><span><b>Sleep:</b> suspend hangs since a kernel update, so the lid uses deep idle instead</span></li>
       <li><span class="mk no">blocked</span><span><b>Wi-Fi Direct / Miracast:</b> not supported by the Broadcom Wi-Fi chip</span></li>
     </ul>
-    <div class="foot"><span>Status as of October 2026</span></div>
+    <div class="foot"><span>Status as of December 2026</span></div>
   </div>
 
   <div class="tools project" id="ipad-station">
