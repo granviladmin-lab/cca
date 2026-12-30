@@ -65,7 +65,8 @@ nav.main a[aria-current="page"]{color:var(--ink);background:var(--surface-2)}
 .btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}
 .btn.ghost:hover{background:var(--surface-2)}
 .menu-btn{display:none}
-@media (max-width:760px){
+.brand,nav.main a,.bar .cta-top{white-space:nowrap}
+@media (max-width:960px){
   .menu-btn{display:inline-flex;padding:8px 12px}
   nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 16px;flex-direction:column}
   nav.main.open{display:flex}
@@ -210,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <button class="btn ghost menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
       <a href="#home" data-link>Home</a>
-      <a href="#services" data-link>Services</a>
+      <a href="#services" data-link>Projects and Services</a>
       <a href="#contact" data-link>Contact</a>
       <a href="merch/">Tech Merch</a>
     </nav>
@@ -264,7 +265,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <!-- SERVICES -->
 <section class="page" id="page-services" data-page="services" hidden>
   <div class="stack" style="max-width:760px">
-    <span class="eyebrow">Services</span>
+    <span class="eyebrow">Projects and Services</span>
     <h1>Everything your office runs on, looked after.</h1>
     <p class="lede">Pick a single service or hand us the whole stack. Every plan includes monitoring, documentation and a named account engineer.</p>
   </div>

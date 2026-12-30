@@ -78,6 +78,7 @@ main{padding-block:48px 72px}
 .info p{color:var(--ink-2)}
 .info .sizes{font-size:.9rem;margin-top:auto}
 .brand,header .btn{white-space:nowrap}
+@media (max-width:440px){.brand .name{display:none}}
 .info .btn{justify-content:center}
 footer{border-top:1px solid var(--line);padding-block:32px;color:var(--ink-2);font-size:.9rem;margin-inline:-16px;padding-inline:16px}
 </style>
@@ -85,8 +86,8 @@ footer{border-top:1px solid var(--line);padding-block:32px;color:var(--ink-2);fo
 <body>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="../#home"><span class="mark" aria-hidden="true">CCA</span> CCA Consulting</a>
-    <a class="btn ghost" href="../#services">Services</a>
+    <a class="brand" href="../#home" aria-label="CCA Consulting home"><span class="mark" aria-hidden="true">CCA</span> <span class="name">CCA Consulting</span></a>
+    <a class="btn ghost" href="../#services">Projects and Services</a>
   </div>
 </header>
 <main class="wrap">
